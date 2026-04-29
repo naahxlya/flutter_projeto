@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sqllite/control/controlcliente.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+/*import 'package:sqllite/control/controlcliente.dart';*/
+import '../control/controlcliente.dart';
 import '../widgets/widget_button.dart';
 import '../widgets/widget_input.dart';
 import '../widgets/widget_text_custom.dart';
@@ -14,6 +16,7 @@ class _TelaConsultaState extends State<TelaConsulta> {
 
   @override
   Widget build(BuildContext context) {
+    start();
     return Scaffold(
       appBar: AppBar(
         title: Text("Consultar cliente"),
@@ -35,10 +38,12 @@ class _TelaConsultaState extends State<TelaConsulta> {
   }
 
   Future _pesquisar() async {
-    var control = ControlCliente();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('suaPesquisa', _inputPesquisa.text.toString());
+    var control = new ControlCliente();
     int index = 0;
     textoPesquisa = "\n";
-    List<Map<String, dynamic>> list = await control.queryFind("e");
+    List<Map<String, dynamic>> list = await control.queryFind(_inputPesquisa.text.toString());
     list.forEach((element){
       textoPesquisa = textoPesquisa + list[index]['nome'].toString() + "\n";
       index ++;
@@ -46,5 +51,10 @@ class _TelaConsultaState extends State<TelaConsulta> {
     setState(() {
 
     });
+  }
+
+  Future start() async{
+    final prefs = await SharedPreferences.getInstance();
+    _inputPesquisa.text = prefs.getString('suaPesquisa').toString();
   }
 }

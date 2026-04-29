@@ -51,10 +51,6 @@ class ControlCliente{
   Future <List<Map<String, dynamic>>> queryFind(String parametro) async{
    Database db = await startDatabase();
    return await (db.rawQuery(' Select * from cliente where nome like'
-     + "'%" + parametro + "%'"
-   ));
+     + "'%" + parametro + "%'"));
   }
-
-
-
 }

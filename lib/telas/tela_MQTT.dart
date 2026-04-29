@@ -5,8 +5,7 @@ import '../widgets/widget_input.dart';
 import '../widgets/widget_button.dart';
 
 class TelaMqtt extends StatefulWidget {
-  final String id;
-
+  String id;
   TelaMqtt(this.id);
 
   @override
@@ -14,18 +13,16 @@ class TelaMqtt extends StatefulWidget {
 }
 
 class _TelaMqttState extends State<TelaMqtt> {
-
   final txtMensagem = TextEditingController();
+  final client = MqttServerClient("test.mosquitto.org", "");
 
-  final client = MqttServerClient('test.mosquitto.org', '');
-
-  String pubTopic = "meuTopico/teste";
+  String pubTopic = "meuTopico/topíco/dn";
   String texto = "";
 
   @override
   void initState() {
     super.initState();
-    conectar();
+    _startBroker();
   }
 
   Future<void> conectar() async {
@@ -84,19 +81,30 @@ class _TelaMqttState extends State<TelaMqtt> {
       appBar: AppBar(
         title: Text("MQTT"),
       ),
-      body: ListView(
-        padding: EdgeInsets.all(16),
-        children: [
-          InputTextos(
-            "Digite sua mensagem",
-            "Informe o texto",
-            controller: txtMensagem,
-          ),
-          Buttons("Enviar mensagem", onPressed: _registrar),
-          SizedBox(height: 20),
-          Text("Mensagens recebidas:\n$texto"),
-        ],
-      ),
+      body: _body(),
     );
   }
+  _body(){
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        InputTextos("Digite sua mensagem", "Informe o texto", controller: txtMensagem),
+        Buttons("Enviar mensagem", onPressed: _registrar),
+        Text("Mensagens recebidas:\n$texto"),
+      ],
+    );
+  }
+
+  Future<void> _startBroker() async {
+    cliente.logging(on: false);
+    cliente.setProtocolV311();
+    cliente.keepAlivePeriod = 20;
+    cliente.onConnected = onConnected;
+    cliente.pongCallback = pong;
+  }
+
+  final connMess = MqttConnectMessage()
+  .withClientIdentifier(widget.suaId)
+  .withWillTopic(pubTopic)
+
 }

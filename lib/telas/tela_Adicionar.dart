@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sqllite/control/controlcliente.dart';
-import 'package:sqllite/model/cliente.dart';
-
+/*import 'package:sqllite/control/controlcliente.dart';
+import 'package:sqllite/model/cliente.dart';*/
+import '../control/controlcliente.dart';
+import '../model/cliente.dart';
 import '../widgets/widget_button.dart';
 import '../widgets/widget_input.dart';
 class TelaAdicionar extends StatefulWidget {
@@ -38,7 +39,7 @@ class _TelaAdicionarState extends State<TelaAdicionar> {
 
 
   void _registrar() {
-    var control = ControlCliente();
+    var control = new ControlCliente();
     var cli = new Cliente(
         nome: _nome.text.toString(),
         endereco: _endereco.text.toString(),
